@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat Stream</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+        }
+        .response-container {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 5px;
+            min-height: 100px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .response-container.loading::after {
+            content: "⏳";
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #764ba2;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .loading-text {
+            color: #999;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Kid-Friendly Sightings in San Bernardino County</h1>
+        <button id="loadBtn" onclick="loadStream()">Start Stream</button>
+        <div id="response" class="response-container loading-text">Click "Start Stream" to load...</div>
+    </div>
+
+    <script>
+        function loadStream() {
+            const responseDiv = document.getElementById('response');
+            const button = document.getElementById('loadBtn');
+
+            responseDiv.textContent = '';
+            responseDiv.className = 'response-container loading';
+            button.disabled = true;
+
+            const eventSource = new EventSource('/chat-stream');
+
+            eventSource.onmessage = function(event) {
+                responseDiv.className = 'response-container';
+                responseDiv.textContent += event.data;
+            };
+
+            eventSource.onerror = function(event) {
+                if (eventSource.readyState === EventSource.CLOSED) {
+                    responseDiv.className = 'response-container';
+                    eventSource.close();
+                    button.disabled = false;
+                } else {
+                    responseDiv.textContent += '\n[Stream error or completed]';
+                    button.disabled = false;
+                }
+            };
+        }
+    </script>
+</body>
+</html>
+

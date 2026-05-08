@@ -1,0 +1,78 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.0.5'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.prcts'
+version = '0.0.1-SNAPSHOT'
+description = 'springai-rag-mcp-observablity'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+	maven { url 'https://repo.spring.io/milestone' }
+}
+
+ext {
+	set('springAiVersion', "2.0.0-M4")
+}
+
+//configurations.all {
+//	resolutionStrategy {
+//		// 4.28.3 is a stable target that includes the RuntimeVersion class
+//		force 'com.google.protobuf:protobuf-java:4.28.3'
+//		force 'com.google.protobuf:protobuf-java-util:4.28.3'
+//	}
+//}
+
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.ai:spring-ai-starter-model-google-genai'
+//	implementation 'org.springframework.ai:spring-ai-starter-model-openai'
+//	implementation 'org.springframework.ai:spring-ai-starter-model-ollama'
+	implementation 'org.springframework.ai:spring-ai-advisors-vector-store'
+	implementation 'io.netty:netty-resolver-dns-native-macos:4.1.119.Final:osx-aarch_64'
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'io.micrometer:micrometer-registry-prometheus'
+	implementation 'net.logstash.logback:logstash-logback-encoder:7.4'
+//	implementation 'org.springframework.boot:spring-boot-starter-opentelemetry'
+//	implementation platform('io.opentelemetry:opentelemetry-bom:1.45.0')
+
+//// Force newer protobuf if needed
+//	implementation 'com.google.protobuf:protobuf-java:4.28.3'  // or whatever your BOM uses
+//    Geez calendar
+	implementation 'net.time4j:time4j-base:5.9.4'
+//	implementation 'net.time4j:time4j-tzdata:5.9.4'
+
+	implementation 'com.konghq:unirest-java-core:4.4.5'
+	implementation 'com.fasterxml.jackson.core:jackson-databind'
+
+//	developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+	runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-actuator-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+//	constraints {
+//		implementation('com.google.protobuf:protobuf-java:3.25.5')
+//	}
+}
+
+dependencyManagement {
+	imports {
+		mavenBom "org.springframework.ai:spring-ai-bom:${springAiVersion}"
+	}
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}

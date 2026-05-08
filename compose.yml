@@ -1,0 +1,52 @@
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9903:9090"
+    volumes:
+      - ./docker/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    restart: no # default
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/etc/grafana/dashboards/ai-metrics-dashboard.json
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning
+      - ./docker/grafana/dashboards:/etc/grafana/dashboards
+    restart: no # default
+    depends_on:
+      - prometheus
+  splunk:
+    image: splunk/splunk:latest
+    platform: linux/amd64  # <--- Add this line
+    container_name: splunk
+    environment:
+      - SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com
+      - SPLUNK_START_ARGS=--accept-license
+      - SPLUNK_USERNAME=admin
+      - SPLUNK_PASSWORD=admin_splunk_password123
+    ports:
+      - "7070:8000"    # Web UI
+      - "7088:8088"    # HTTP Event Collector (for logs/metrics)
+    volumes:
+      - splunk-data:/opt/splunk/var
+      - ./logs:/var/log/spring-app # Mount local logs folder to Splunk
+    deploy:
+      resources:
+        limits:
+          cpus: '4.00'
+    restart: no # default
+
+volumes:
+  prometheus-data:
+  grafana-data:
+  splunk-data:

@@ -1,0 +1,97 @@
+### Spring AI Workshop - HTTP Requests
+### Base URL: http://localhost:9494
+
+# ==================== GENERAL CHAT ====================
+
+### General chat with memory - ask anything
+GET http://localhost:9494/general/chat?message=What is Spring Boot?
+
+### General chat - follow-up (memory retained)
+GET http://localhost:9494/general/chat?message=Can you summarize what you just said?
+
+# ==================== TECH STACK EXPERT ====================
+
+### Tech expert - only answers frontend/backend/devops questions
+GET http://localhost:9494/assist/tech/chat?message=What is the difference between REST and gRPC?
+
+### Tech expert - generate a blog post on a topic
+GET http://localhost:9494/assist/tech/post/new?topic=Spring Boot Microservices
+
+### Tech expert - default blog post topic
+GET http://localhost:9494/assist/tech/post/new
+
+# ==================== JOB APPLICATION HELPER ====================
+
+### Job application - cover letter assistant
+GET http://localhost:9494/assist/job/chat?message=Write a cover letter for a Java backend developer role
+
+# ==================== RAG - MODELS ====================
+
+### RAG - get models by provider using vector store + Gemini
+GET http://localhost:9494/rag/models?provider=Google
+
+### RAG - OpenAI models
+GET http://localhost:9494/rag/models?provider=OpenAI
+
+### RAG - Anthropic models
+GET http://localhost:9494/rag/models?provider=Anthropic
+
+# ==================== GEEZ DATE TIME TOOLS ====================
+
+### Geez calendar - get today's date in Ethiopian calendar
+GET http://localhost:9494/tools/datetime/geez?prompt=What is today's date in the Geez calendar?
+
+### Geez calendar - calculate future date
+GET http://localhost:9494/tools/datetime/geez?prompt=What will the date be in 3 months in the Geez calendar?
+
+### Geez calendar - calculate past date
+GET http://localhost:9494/tools/datetime/geez?prompt=What was the date 7 days ago in the Geez calendar?
+
+### Geez calendar - convert to Gregorian
+GET http://localhost:9494/tools/datetime/geez?prompt=What is today's Gregorian date?
+
+# ==================== BILLS MANAGEMENT ====================
+
+### Bills - create a simple bill
+GET http://localhost:9494/bills/chat?prompt=create a utilities bill for 15 USD due Apr 15 2026 recurring monthly
+
+### Bills - create a subscription bill
+GET http://localhost:9494/bills/chat?prompt=create a Netflix subscription bill for 15.99 USD due Apr 30 2026 recurring monthly
+
+### Bills - list all bills
+GET http://localhost:9494/bills/chat?prompt=show me all my bills
+
+### Bills - list overdue bills
+GET http://localhost:9494/bills/chat?prompt=show me all overdue bills
+
+### Bills - bills due within next 7 days
+GET http://localhost:9494/bills/chat?prompt=what bills are due in the next 7 days?
+
+### Bills - get summary
+GET http://localhost:9494/bills/chat?prompt=give me a summary of all my bills
+
+### Bills - mark bill as paid (replace ID with actual bill ID)
+GET http://localhost:9494/bills/chat?prompt=mark bill A1B2C3D4 as paid today
+
+### Bills - filter by category
+GET http://localhost:9494/bills/chat?prompt=show me all my subscription bills
+
+### Bills - delete a bill (replace ID with actual bill ID)
+GET http://localhost:9494/bills/chat?prompt=delete bill A1B2C3D4
+
+# ==================== JOKES ====================
+
+### Jokes - get a random joke
+GET http://localhost:9494/jokes/random
+
+### Jokes - get joke by ID
+GET http://localhost:9494/jokes/100
+
+### Jokes - chat: get science jokes
+GET http://localhost:9494/jokes/chat?prompt=tell me 3 science jokes
+
+### Jokes - chat: get programming jokes
+GET http://localhost:9494/jokes/chat?prompt=find me a funny programming joke
+
+### Jokes - chat: get jokes by page
+GET http://localhost:9494/jokes/chat?prompt=get me 5 jokes from page 2

@@ -1,0 +1,114 @@
+[
+  {
+    "name": "GPT-4o Mini",
+    "provider": "OpenAI",
+    "type": "Chat",
+    "description": "Fast and cost-effective model for chat completions",
+    "context_window": 128000,
+    "pricing": "$0.15/1M input tokens, $0.60/1M output tokens"
+  },
+  {
+    "name": "Gemini 2.5 Flash",
+    "provider": "Google",
+    "type": "Chat",
+    "description": "High-speed multimodal model with 2M free tokens/month",
+    "context_window": 1000000,
+    "pricing": "Free tier: 2M tokens/month"
+  },
+  {
+    "name": "llama3.2",
+    "provider": "Ollama",
+    "type": "Chat",
+    "description": "Local 2GB model for privacy-focused applications",
+    "context_window": 4096,
+    "pricing": "Free (local)"
+  },
+  {
+    "name": "mxbai-embed-large",
+    "provider": "Ollama",
+    "type": "Embedding",
+    "description": "Large embedding model for vector search and RAG",
+    "dimensions": 1024,
+    "pricing": "Free (local)"
+  },
+  {
+    "name": "Claude 3.5 Sonnet",
+    "provider": "Anthropic",
+    "type": "Chat",
+    "description": "Advanced reasoning model with 200K context window",
+    "context_window": 200000,
+    "pricing": "$3.00/1M input tokens, $15.00/1M output tokens"
+  },
+  {
+    "name": "Command R+",
+    "provider": "Cohere",
+    "type": "Chat",
+    "description": "Enterprise-grade model optimized for complex tasks",
+    "context_window": 128000,
+    "pricing": "$0.50/1M input tokens, $1.00/1M output tokens"
+  },
+  {
+    "name": "Mistral Large",
+    "provider": "Mistral AI",
+    "type": "Chat",
+    "description": "High-performance model for enterprise applications",
+    "context_window": 32768,
+    "pricing": "$2.00/1M input tokens, $6.00/1M output tokens"
+  },
+  {
+    "name": "Phi-3.5-mini",
+    "provider": "Microsoft",
+    "type": "Chat",
+    "description": "Compact model ideal for edge deployment and mobile apps",
+    "context_window": 128000,
+    "pricing": "Free (local)"
+  },
+  {
+    "name": "GPT-4o",
+    "provider": "OpenAI",
+    "type": "Chat",
+    "description": "Balanced model for fast and accurate performance",
+    "context_window": 128000,
+    "pricing": "$5.00/1M input tokens, $15.00/1M output tokens"
+  },
+  {
+    "name": "Llama 3.1 70B",
+    "provider": "Meta",
+    "type": "Chat",
+    "description": "Powerful open-source model for advanced applications",
+    "context_window": 131072,
+    "pricing": "Free (local)"
+  },
+  {
+    "name": "GPT-4 Turbo",
+    "provider": "OpenAI",
+    "type": "Chat",
+    "description": "Fast and efficient model for most tasks",
+    "context_window": 128000,
+    "pricing": "$10.00/1M input tokens, $30.00/1M output tokens"
+  },
+  {
+    "name": "Mixtral 8x22B",
+    "provider": "Mistral AI",
+    "type": "Chat",
+    "description": "Sparse mixture of experts model for high-throughput tasks",
+    "context_window": 65536,
+    "pricing": "$2.40/1M input tokens, $7.20/1M output tokens"
+  },
+  {
+    "name": "Gemini 2.0 Ultra",
+    "provider": "Google",
+    "type": "Chat",
+    "description": "Most capable multimodal model with 2M context window",
+    "context_window": 2000000,
+    "pricing": "$5.00/1M input tokens, $15.00/1M output tokens"
+  },
+  {
+    "name": "Claude 3 Opus",
+    "provider": "Anthropic",
+    "type": "Chat",
+    "description": "Most powerful model for highly complex tasks",
+    "context_window": 200000,
+    "pricing": "$15.00/1M input tokens, $75.00/1M output tokens"
+  }
+]
